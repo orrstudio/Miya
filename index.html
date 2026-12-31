@@ -76,6 +76,60 @@
       font-size: 1rem;
     }
     .controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+        font-size: 18px;
+      }
+      .wrap {
+        width: 100%;
+      }
+      header {
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        flex-basis: 100%;
+        font-size: 1.65rem;
+        line-height: 1.25;
+      }
+      .lang-btns {
+        display: flex;
+        width: 100%;
+      }
+      .lang-btns button {
+        flex: 1;
+        min-height: 44px;
+        padding: 8px 12px;
+        font-size: 1rem;
+      }
+      .book {
+        padding: 16px;
+        border-radius: 16px;
+      }
+      .page-title {
+        font-size: 1.5rem;
+        line-height: 1.35;
+        margin-bottom: 10px;
+      }
+      .page-text {
+        font-size: 1.25rem;
+        line-height: 1.55;
+      }
+      .controls {
+        gap: 8px;
+      }
+      .controls button {
+        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 1.05rem;
+      }
+      #pageCounter {
+        font-size: 1rem;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 <body>

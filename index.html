@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мирай (Мия) — Сторибук</title>
+  <style>
+    :root {
+      --pink-bg: #fff3f7;
+      --pink-main: #e88fb0;
+      --green-main: #5f9e7a;
+      --green-soft: #e6f3ec;
+      --text: #2f3a34;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--pink-bg), var(--green-soft));
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); color: var(--green-main); }
+    .lang-btns button {
+      border: 2px solid var(--pink-main);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .lang-btns button.active { background: var(--pink-main); color: #fff; }
+    .book {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    .page-img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      border-radius: 14px;
+      background: var(--green-soft);
+      display: block;
+      margin-bottom: 16px;
+    }
+    .page-title { margin: 0 0 8px; color: var(--pink-main); font-size: 1.35rem; }
+    .page-text { margin: 0; line-height: 1.65; font-size: 1.05rem; white-space: pre-line; }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 12px;
+    }
+    .controls button {
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="siteTitle">Приключения маленькой принцессы Мии</h1>
+      <div class="lang-btns">
+        <button id="btnRu" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btnAz" onclick="setLang('az')">AZ</button>
+        <button id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+    <main class="book">
+      <img id="pageImg" class="page-img" src="images/cover.jpg" alt="Мия" />
+      <h2 id="pageTitle" class="page-title"></h2>
+      <p id="pageText" class="page-text"></p>
+      <div class="controls">
+        <button id="prevBtn" onclick="changePage(-1)">Назад</button>
+        <span id="pageCounter">1 / 10</span>
+        <button id="nextBtn" onclick="changePage(1)">Вперёд</button>
+      </div>
+    </main>
+  </div>
+  <script>
+    const data = {
+      ru: {
+        siteTitle: "Приключения маленькой принцессы Мии",
+        prev: "Назад",
+        next: "Вперёд",
+        pages: [
+          {
+            img: "images/cover.jpg",
+            title: "Обложка. Приключения маленькой принцессы Мии",
+            text: "Книга сказок для любимой Мирай — нашей маленькой Мии.\n\nОна очень любит зайчат, розовый и зелёный цвета, вкусные супчики, весёлые игры и свою любимую няню."
+          },
+          {
+            img: "images/page1.jpg",
+            title: "Страница 1. Знакомьтесь: Принцесса Мия!",
+            text: "Жила-была в одном уютном доме маленькая девочка по имени Мирай, но все дома звали её просто Мия. Ей было почти-почти четыре года (целых три года и десять месяцев!).\n\nМия твёрдо знала две вещи:\n1. Она — самая настоящая Принцесса.\n2. Её любимые цвета — нежно-розовый и весенний зелёный. А ещё она больше всего на свете обожает зайчат! У неё были плюшевые зайки, нарисованные зайки на платье и даже тапочки с длинными ушками.\n\nМия была очень весёлой, шустрой и... невероятно настойчивой. Если она чего-то желала, то топала маленькой ножкой в розовом туфельке и громко объявляла:\n— Хочу! Прямо сейчас!\n\nЕё верный плюшевый заяц Ушастик только тихонько вздыхал: «Ох, ну и характер у нашей принцессы!»"
+          },
+          {
+            img: "images/page2.jpg",
+            title: "Страница 2. Секрет слова «Хочу» и волшебный Ключик",
+            text: "Когда Мия говорила «Хочу!», её щёчки становились пунцовыми, а брови хмурились, как грозовое облачко. Она хотела всё и сразу: третью порцию клубники, прыгать на диване до потолка или чтобы солнце не заходило.\n\nМама обнимала её и ласково говорила:\n— Мия, ты у меня сильная, как маленькая львица, и настойчивая, как весенний росток. Но у принцесс есть один секрет.\n\n— Какой? — удивлялась Мия, прижимая зайку.\n\n— Настоящая принцесса умеет не только требовать, но и договариваться. Слово «Хочу» — очень сильное, но если добавить к нему волшебный ключик: «Пожалуйста, давай договоримся» или «А когда мы сможем это сделать?», то тучки сразу улетают.\n\nМия попробовала сказать шёпотом своему зайке: «Ушастик, давай договоримся: сначала соберём кубики, а потом пойдём играть в зайчиков?» Зайка, казалось, одобрительно шевельнул ушком. Оказывается, договариваться — это тоже по-королевски!"
+          },
+          {
+            img: "images/page3.jpg",
+            title: "Страница 3. Мама уходит на работу (Мостик из поцелуев)",
+            text: "Самым трудным временем для Мии было утро, когда мама собиралась на работу, а в дверь заходила Сева. Мия не хотела, чтобы мама уходила, цеплялась за неё и говорила:\n— Не пущу! Хочу, чтобы ты была здесь!\n\nТогда мама присела перед ней на корточки, взяла её тёплые ладошки и сказала:\n— Мия, я ухожу, чтобы помогать людям на работе. Но моя любовь всегда остаётся с тобой. А рядом с тобой остаётся твой добрый друг — Сева.\n\nМама поцеловала Мию в одну ладошку, в другую и приложила к её сердечку:\n— Закрой ладошку — теперь мамины поцелуи с тобой весь день. Когда тебе станет грустно, просто прижми ручку к сердцу. А вечером мама обязательно вернётся!"
+          },
+          {
+            img: "images/page4.jpg",
+            title: "Страница 4. Волшебный суп и сила для прыжков",
+            text: "Больше всего на свете (после зайчат, конечно) Мия любила вкусно покушать. Особенно — тёплые, ароматные супчики! Когда дома ставили перед ней тарелку с супом, Мия брала ложку, как королевский скипетр.\n\n— Это не просто суп, — шептала мама. — Это суп для принцесс, которые хотят вырасти быстрыми и ловкими, как лесные зайчата!\n\nМия съедала ложку за ложкой, разглядывая морковные звёздочки и зелень.\n— Смотри, Ушастик, я съела всю тарелку! Теперь я смогу прыгать выше всех!"
+          },
+          {
+            img: "images/page5.jpg",
+            title: "Страница 5. Весёлые игры с папой",
+            text: "Мию очень любили и мама, и папа. Папа звал её ласково:\n— Принцесса Мия! — подхватывал на руки и кружил.\n\nС папой у них были самые весёлые приключения. Они ходили в парк кормить голубей, строили огромные замки из подушек, читали книжки про зайцев, и папа катал её на плечах.\n\nМия смеялась громче всех: у неё есть любящий папа, заботливая мама и целая команда пушистых друзей!"
+          },
+          {
+            img: "images/page6.jpg",
+            title: "Страница 6. Секрет Дневного Сна (Королевский отдых)",
+            text: "После обеда наступало время, которое Мия не любила больше всего.\n— Спать днём? Ни за что! Принцессы не спят! — заявляла она, упрямо скрестив руки.\n\nТогда мама или Сева ложились рядышком и говорили:\n— А ты знаешь, что делают королевские зайчата в самый полдень? Даже самые быстрые зайцы ложатся в мягкую зелёную травку, закрывают глазки и копят волшебные силы. Если принцесса не отдохнёт, её корона станет тяжёлой, а настроение — капризным.\n\nСева или мама укрывали Мию мягким розовым пледом, клали рядом Ушастика и тихонько напевали:\n«Баю-бай, зайчонок Мия, закрывай скорее глазки... Принцессы тоже отдыхают, чтобы ночью видеть сказки»."
+          },
+          {
+            img: "images/page7.jpg",
+            title: "Страница 7. Особая дружба с Севой",
+            text: "С Севой у Мии была особая дружба. Они вместе играли в зайчат, рисовали разноцветными карандашами, танцевали и громко пели песенки.\n\nКогда Сева приходила, Мия сначала вспоминала, что мама уходит, но потом увлекалась игрой. А когда Севе приходило время уходить, Мия не хотела расставаться, крепко обнимала её и просила ещё одну песенку.\n\nЭту сказку для Мии подарила Сева — с любовью и теплом."
+          },
+          {
+            img: "images/page8.jpg",
+            title: "Страница 8. Новогодняя сказка у ёлки",
+            text: "Когда за окном падает мягкий снег, а ёлка сияет розовыми и зелёными огоньками, Мия крепко прижимает зайку к маме и загадывает желание: чтобы всем было тепло, чтобы рядышком всегда были любимые люди, а впереди ждало много весёлых песен и игр."
+          },
+          {
+            img: "images/page9.jpg",
+            title: "Страница 9. Настоящая принцесса — добрая и простая",
+            text: "Мия росла. Она всё ещё любила розовые платья и зелёные банты, но теперь она знала:\nБыть принцессой — это не значит капризничать и кричать «Хочу!».\n\nНастоящая принцесса — это та, кто:\n• Умеет сказать: «Пожалуйста», «Подожду»! \n• Обнять маму и Нюшу перед работой.\n• Помогает собрать игрушки и делится угощением с зайкой и другими.\n• С аппетитом съедает суп и сладко спит днём, чтобы набраться сил.\n• Крепко обнимает папу, маму и Нюшу."
+          }
+        ]
+      },
+      az: {
+        siteTitle: "Kiçik şahzadə Miyanın macəraları",
+        prev: "Geri",
+        next: "İrəli",
+        pages: [
+          {
+            img: "images/cover.jpg",
+            title: "Üz qabığı. Kiçik şahzadə Miyanın macəraları",
+            text: "Sevimli Miray — balaca Miyamız üçün nağıl kitabı.\n\nO, dovşan balalarını, çəhrayı və yaşıl rəngləri, dadlı şorbaları, şən oyunları və Sevanı çox sevir."
+          },
+          {
+            img: "images/page1.jpg",
+            title: "Səhifə 1. Tanış olun: Şahzadə Miya!",
+            text: "Bir rahat evdə Miray adlı balaca bir qız yaşayırdı, amma evdə hamı onu qısaca Miya çağırırdı. Onun az qala dörd yaşı vardı (tam üç il on ay!).\n\nMiya iki şeyi dəqiq bilirdi:\n1. O, əsl Şahzadədir.\n2. Onun sevimli rəngləri açıq çəhrayı və yaz yaşılıdır. Üstəlik, dünyada ən çox dovşan balalarını sevir! Onun oyuncaq dovşanları, paltarında şəkilli dovşanları və hətta uzunqulaq başmaqları vardı.\n\nMiya çox şən, cəld və... inanılmaz dərəcədə inadkar idi. Nəsə istəyəndə çəhrayı ayaqqabısını yerə vurur və ucadan deyirdi:\n— İstəyirəm! Elə indi!\n\nSadiq oyuncaq dovşanı Uzunayaq isə sakitcə köks ötürürdü: «Eh, bizim şahzadənin xasiyyətinə bax!»"
+          },
+          {
+            img: "images/page2.jpg",
+            title: "Səhifə 2. «İstəyirəm» sözünün sirri və sehrli Açar",
+            text: "Miya «İstəyirəm!» deyəndə yanaqları qıpqırmızı olur, qaşları yağış buludu kimi çatılırdı. O, hər şeyi və eyni anda istəyirdi: üçüncü boşqab çiyələk, divanda tavana qədər tullanmaq və ya günəşin batmaması.\n\nAna onu qucaqlayıb mehribanlıqla deyirdi:\n— Miya, sən mənim balaca şirimbala, yaz tumurcuğu kimi inadkarsan. Amma şahzadələrin bir sirri var.\n\n— Hansı sirr? — Miya dovşanını sıxaraq təəccüblə soruşurdu.\n\n— Əsl şahzadə təkcə tələb etməyi yox, razılaşmağı da bacarır. «İstəyirəm» sözü çox güclüdür, amma ona sehrli açar əlavə etsək: «Zəhmət olmasa, gəl razılaşaq» və ya «Bunu nə vaxt edə bilərik?», buludlar dərhal çəkilər.\n\nMiya dovşanına pıçıltı ilə dedi: «Uzunayaq, gəl razılaşaq: əvvəl kubikləri yığaq, sonra dovşanlarla oynayaq?» Dovşan da sanki qulağını tərpədib razılaşdı. Sən demə, razılaşmaq da şahzadələrə yaraşır!"
+          },
+          {
+            img: "images/page3.jpg",
+            title: "Səhifə 3. Ana işə gedir (Öpüşlərdən körpü)",
+            text: "Miya üçün ən çətin vaxt ananın işə hazırlaşdığı, Sevanın isə gəldiyi səhərlər idi. Miya ananın getməsini istəmirdi, ona sarılıb deyirdi:\n— Buraxmıram! İstəyirəm burda qalasan!\n\nOnda ana onun qarşısında diz çökür, isti əllərini tutub deyirdi:\n— Miya, mən işdə insanlara kömək etməyə gedirəm. Amma sevgim həmişə səninlə qalır. Yanında isə mehriban dostun Seva qalır.\n\nAna Miyanın bir ovcunu, sonra o biri ovcunu öpdü və ürəyinin üstünə qoydu:\n— Ovcunu yum — ananın öpüşləri bütün gün səninlədir. Darıxanda əlini ürəyinə sıx. Axşam mütləq qayıdacağam!"
+          },
+          {
+            img: "images/page4.jpg",
+            title: "Səhifə 4. Sehrli şorba və tullanmaq gücü",
+            text: "Dovşan balalarından sonra Miya ən çox dadlı yeməyi sevirdi. Xüsusilə də isti, ətirli şorbaları! Evdə qarşısına boşqab qoyanda Miya qaşığı şah əsası kimi tuturdu.\n\n— Bu, adi şorba deyil, — deyə ana pıçıldayırdı. — Bu, meşə dovşanları kimi cəld və güclü böyümək istəyən şahzadələrin şorbasıdır!\n\nMiya yerkökü ulduzlarına və göyərtiyə baxa-baxa qaşıq-qaşıq yeyirdi.\n— Bax, Uzunayaq, bütün boşqabı bitirdim! İndi hamıdan hündür tullana biləcəyəm!"
+          },
+          {
+            img: "images/page5.jpg",
+            title: "Səhifə 5. Ata ilə şən oyunlar",
+            text: "Miyanı ana da, ata da çox sevirdi. Ata onu mehribanlıqla çağırırdı:\n— Şahzadə Miya! — qucağına alıb fırladırdı.\n\nAta ilə ən şən macəralar baş verirdi. Parkda göyərçinləri yedizdirir, yastıqlardan nəhəng qalalar tikir, dovşanlar haqqında kitab oxuyurdular; ata onu çiyinlərində gəzdirirdi.\n\nMiya ucadan gülürdü: onun mehriban atası, qayğıkeş anası və çoxlu dostları var!"
+          },
+          {
+            img: "images/page6.jpg",
+            title: "Səhifə 6. Gündüz yuxusunun sirri (Şah istirahəti)",
+            text: "Nahardan sonra Miyanın ən sevmədiyi vaxt gəlirdi.\n— Gündüz yatmaq? Qətiyyən! Şahzadələr yatmır! — deyə inadla qollarını çarpazlayırdı.\n\nOnda ana və ya Seva yanına uzanıb deyirdi:\n— Bilirsən, günorta vaxtı şahzadə dovşanlar nə edir? Ən cəld dovşanlar da yumşaq yaşıl otların üstünə uzanır, gözlərini yumur və sehrli güc toplayır. Şahzadə dincəlməsə, tacı ağırlaşar, əhvalı pozular.\n\nSeva ya da ana Miyanı yumşaq çəhrayı örtüklə örtür, yanına Uzunayağı qoyur və sakitcə zümzümə edirdilər:\n«Lay-lay, dovşanım Miya, gözlərini yum... Şahzadələr də dincəlir ki, gecə nağıl görsün»."
+          },
+          {
+            img: "images/page7.jpg",
+            title: "Səhifə 7. Seva ilə xüsusi dostluq",
+            text: "Seva ilə Miyanın xüsusi dostluğu vardı. Onlar birlikdə oyuncaq dovşanlarla oynayır, rəngli karandaşlarla şəkil çəkir, rəqs edir və ucadan mahnı oxuyurdular.\n\nSeva gələndə Miya əvvəl anasının getdiyini xatırlayırdı, amma sonra oyuna qapılırdı. Seva gedəndə isə ayrılmaq istəmirdi, onu bərk-bərk qucaqlayıb bir mahnı da istəyirdi.\n\nBu nağılı Miyaya Seva hədiyyə edib — sevgiylə!"
+          },
+          {
+            img: "images/page8.jpg",
+            title: "Səhifə 8. Yolka yanında Yeni il nağılı",
+            text: "Pəncərədən yumşaq qar yağanda, yolka çəhrayı və yaşıl işıqlarla parlayanda Miya dovşanını anasına sıxıb arzu tutur: hamı mehriban və xoşbəxt olsun, yanında həmişə sevdiyi insanlar olsun, qarşıda isə onları çoxlu mahnılar və oyunlar gözləsin."
+          },
+          {
+            img: "images/page9.jpg",
+            title: "Səhifə 9. Əsl şahzadə — mehriban və sadədir",
+            text: "Miya böyüyürdü. O, hələ də çəhrayı paltarları və yaşıl bantları sevirdi, amma artıq bilirdi:\nŞahzadə olmaq ərköyünlük edib «İstəyirəm!» qışqırmaq deyil.\n\nƏsl şahzadə odur ki:\n• «Zəhmət olmasa», «Gözləyərəm» deyə bilir \n• İşdən əvvəl anasını və nənəsini qucaqlayır.\n• Oyuncaqları yığmağa kömək edir, payını dovşanla və digərləri ilə bölüşür.\n• İştahla şorba yeyir. \n• Güc toplamaq üçün gündüz şirin yatır.\n• Atanı, ananı və nənəsini bərk-bərk qucaqlayır."
+          }
+        ]
+      },
+      en: {
+        siteTitle: "The Adventures of Little Princess Mia",
+        prev: "Back",
+        next: "Next",
+        pages: [
+          {
+            img: "images/cover.jpg",
+            title: "Cover. The Adventures of Little Princess Mia",
+            text: "A fairy tale book for dear Miray — our little Mia.\n\nShe loves baby bunnies, pink and green, tasty soups, fun games, and her beloved nanny."
+          },
+          {
+            img: "images/page1.jpg",
+            title: "Page 1. Meet Princess Mia!",
+            text: "Once upon a time, in a cozy house, lived a little girl named Miray, though everyone at home called her simply Mia. She was almost, almost four years old (a whole three years and ten months!).\n\nMia knew two things for sure:\n1. She is a real Princess.\n2. Her favorite colors are soft pink and spring green. And above all else in the world, she adores baby bunnies! She had plush bunnies, bunnies drawn on her dress, and even slippers with long ears.\n\nMia was very cheerful, quick, and... incredibly persistent. Whenever she wanted something, she stomped her little foot in its pink shoe and announced loudly:\n— I want it! Right now!\n\nHer loyal plush bunny Floppy only sighed quietly: «Oh, what a spirit our princess has!»"
+          },
+          {
+            img: "images/page2.jpg",
+            title: "Page 2. The Secret of the Word «I Want» and the Magic Key",
+            text: "When Mia said «I want!», her cheeks turned crimson and her eyebrows furrowed like a storm cloud. She wanted everything at once: a third helping of strawberries, jumping on the couch up to the ceiling, or the sun never setting.\n\nMom hugged her and said gently:\n— Mia, you are strong like a little lioness and persistent like a spring sprout. But princesses have one secret.\n\n— Which one? — Mia asked in surprise, hugging her bunny.\n\n— A real princess knows not only how to demand, but how to make an agreement. The word «I want» is very strong, but if you add a magic key to it: «Please, let's agree» or «When can we do this?», the clouds fly away right away.\n\nMia tried whispering to her bunny: «Floppy, let's agree: first we pick up the blocks, and then we go play bunnies?» The bunny seemed to wiggle his ear in approval. It turns out making agreements is royal too!"
+          },
+          {
+            img: "images/page3.jpg",
+            title: "Page 3. Mom Goes to Work (A Bridge of Kisses)",
+            text: "The hardest time for Mia was in the morning, when Mom was getting ready for work and Seva walked through the door. Mia didn't want Mom to leave, clung to her, and said:\n— I won't let you go! I want you here!\n\nThen Mom knelt down in front of her, took her warm hands, and said:\n— Mia, I'm leaving to help people at work. But my love always stays with you. And right beside you is your kind friend — Seva.\n\nMom kissed Mia on one palm, then the other, and pressed them to her heart:\n— Close your palm — now Mommy's kisses are with you all day. When you feel sad, just press your hand to your heart. And in the evening, Mommy will definitely come back!"
+          },
+          {
+            img: "images/page4.jpg",
+            title: "Page 4. Magic Soup and Jumping Power",
+            text: "More than anything else in the world (after baby bunnies, of course), Mia loved eating yummy food. Especially warm, fragrant soups! When a bowl of soup was placed in front of her at home, Mia held her spoon like a royal scepter.\n\n— This isn't just soup, — Mom whispered. — This is soup for princesses who want to grow up fast and nimble like forest bunnies!\n\nMia ate spoonful after spoonful, looking at the carrot stars and greens.\n— Look, Floppy, I ate the whole bowl! Now I can jump higher than anyone!"
+          },
+          {
+            img: "images/page5.jpg",
+            title: "Page 5. Fun Games with Dad",
+            text: "Both Mom and Dad loved Mia very much. Dad called her affectionately:\n— Princess Mia! — picking her up and spinning her around.\n\nWith Dad, they had the funniest adventures. They went to the park to feed pigeons, built giant pillow castles, read books about bunnies, and Dad carried her on his shoulders.\n\nMia laughed the loudest of all: she has a loving dad, a caring mom, and a whole team of fluffy friends!"
+          },
+          {
+            img: "images/page6.jpg",
+            title: "Page 6. The Secret of Naptime (Royal Rest)",
+            text: "After lunch came the time Mia liked the least.\n— Nap during the day? No way! Princesses don't sleep! — she declared, stubbornly crossing her arms.\n\nThen Mom or Seva lay down beside her and said:\n— Do you know what royal bunnies do at midday? Even the fastest bunnies lie down in the soft green grass, close their eyes, and gather magic strength. If a princess doesn't rest, her crown gets heavy and her mood gets fussy.\n\nSeva or Mom covered Mia with a soft pink blanket, placed Floppy beside her, and hummed softly:\n«Hush-a-bye, little bunny Mia, close your eyes soon... Princesses rest too, so they can see fairy tales at night»."
+          },
+          {
+            img: "images/page7.jpg",
+            title: "Page 7. A Special Friendship with Seva",
+            text: "Mia had a special friendship with Seva. Together they played bunnies, drew with colored pencils, danced, and sang songs loudly.\n\nWhen Seva arrived, Mia first remembered that Mom was leaving, but then got caught up in the game. And when it was time for Seva to leave, Mia didn't want to say goodbye, hugged her tightly, and asked for one more song.\n\nThis fairy tale was gifted to Mia by Seva — with love and warmth."
+          },
+          {
+            img: "images/page8.jpg",
+            title: "Page 8. New Year Fairy Tale by the Tree",
+            text: "When soft snow falls outside the window and the tree glows with pink and green lights, Mia hugs her bunny tightly to Mom and makes a wish: for everyone to be warm, for loved ones always to be near, and for many cheerful songs and games ahead."
+          },
+          {
+            img: "images/page9.jpg",
+            title: "Page 9. A Real Princess Is Kind and Simple",
+            text: "Mia was growing up. She still loved pink dresses and green bows, but now she knew:\nBeing a princess doesn't mean being fussy and shouting «I want!».\n\nA real princess is someone who:\n• Knows how to say: «Please», «I'll wait»! \n• Hugs Mom and Nyusha before work.\n• Helps put away toys and shares treats with her bunny and others.\n• Eats her soup with appetite and sleeps soundly during the day to recharge.\n• Hugs Dad, Mom, and Nyusha tightly."
+          }
+        ]
+      }
+    };
+    let lang = "ru", page = 0;
+    function render() {
+      const pack = data[lang], item = pack.pages[page];
+      document.documentElement.lang = lang;
+      document.getElementById("siteTitle").textContent = pack.siteTitle;
+      document.getElementById("pageImg").src = item.img;
+      document.getElementById("pageTitle").textContent = item.title;
+      document.getElementById("pageText").textContent = item.text;
+      document.getElementById("prevBtn").textContent = pack.prev;
+      document.getElementById("nextBtn").textContent = pack.next;
+      document.getElementById("pageCounter").textContent = `${page + 1} / ${pack.pages.length}`;
+      document.getElementById("prevBtn").disabled = page === 0;
+      document.getElementById("nextBtn").disabled = page === pack.pages.length - 1;
+      document.getElementById("btnRu").classList.toggle("active", lang === "ru");
+      document.getElementById("btnAz").classList.toggle("active", lang === "az");
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+    }
+    function setLang(nextLang) { lang = nextLang; render(); }
+    function changePage(delta) { page = Math.max(0, Math.min(data[lang].pages.length - 1, page + delta)); render(); }
+    render();
+  </script>
+</body>
+</html>
+
